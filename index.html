@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>在 PICO 企业版应用商城下载 PunctVR | Download PunctVR in PICO Enterprise App Store</title>
+  <style>
+    :root {
+      --bg-color: #0b0f19;
+      --card-bg: rgba(15, 23, 42, 0.7);
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #00f0ff;
+      --accent-glow: rgba(0, 240, 255, 0.3);
+      --border-color: rgba(0, 240, 255, 0.2);
+    }
+    
+    * { box-sizing: border-box; }
+    
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-main);
+      background-color: var(--bg-color);
+      /* 高科技网格背景 */
+      background-image: 
+        linear-gradient(var(--border-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+      background-size: 40px 40px;
+      background-position: center center;
+      background-attachment: fixed;
+    }
+
+    main {
+      max-width: 48rem;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: radial-gradient(circle at top, rgba(0,240,255,0.05) 0%, transparent 50%);
+      border-radius: 12px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+      position: relative;
+    }
+
+    /* 装饰性边角 */
+    main::before, main::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--accent);
+      pointer-events: none;
+    }
+    main::before {
+      top: 0; left: 0;
+      border-right: none;
+      border-bottom: none;
+      box-shadow: -2px -2px 10px var(--accent-glow);
+    }
+    main::after {
+      bottom: 0; right: 0;
+      border-left: none;
+      border-top: none;
+      box-shadow: 2px 2px 10px var(--accent-glow);
+    }
+
+    .lang-switch {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: monospace;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+    .lang-switch:hover {
+      background: rgba(0, 240, 255, 0.2);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    /* 语言切换控制 */
+    html[data-lang="zh"] .lang-en { display: none; }
+    html[data-lang="en"] .lang-zh { display: none; }
+
+    header {
+      margin-bottom: 2rem;
+      text-align: center;
+      padding-top: 1rem;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0 0 1rem;
+      color: #fff;
+      text-shadow: 0 0 10px var(--accent-glow), 0 0 20px var(--accent-glow);
+      letter-spacing: 1px;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    section {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px 8px 8px 4px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), inset 0 0 15px rgba(0, 240, 255, 0.02);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    section:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(0, 240, 255, 0.05);
+      border-color: rgba(0, 240, 255, 0.4);
+    }
+
+    section h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 0 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed var(--border-color);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    section h2::before {
+      content: '>';
+      font-family: monospace;
+      color: var(--accent);
+      opacity: 0.8;
+      text-shadow: 0 0 5px var(--accent);
+    }
+
+    ul, ol { 
+      margin: 0; 
+      padding-left: 1.5rem; 
+    }
+    
+    li { 
+      margin: 0.6rem 0; 
+      color: var(--text-main);
+    }
+
+    li::marker {
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    strong {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .note {
+      font-size: 0.85rem;
+      color: var(--accent);
+      opacity: 0.8;
+      margin: 1rem 0 0;
+      padding: 0.5rem 0.8rem;
+      background: rgba(0, 240, 255, 0.05);
+      border-radius: 4px;
+      border: 1px solid rgba(0, 240, 255, 0.1);
+    }
+
+    footer {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      font-family: monospace;
+    }
+
+    footer p { margin: 0.4rem 0; }
+
+    kbd {
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(0, 240, 255, 0.1);
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+      border: 1px solid var(--accent);
+      box-shadow: 0 0 8px var(--accent-glow);
+      letter-spacing: 0.5px;
+    }
+
+    /* 移动端适配 */
+    @media (max-width: 600px) {
+      main {
+        margin: 0;
+        padding: 1.5rem 1rem;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      h1 { font-size: 1.4rem; }
+      .lang-switch {
+        top: 0.5rem;
+        right: 0.5rem;
+        padding: 0.3rem 0.6rem;
+        font-size: 0.9rem;
+      }
+      header {
+        padding-top: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <button class="lang-switch" onclick="toggleLang()" id="langBtn">EN</button>
+    <header>
+      <h1>
+        <span class="lang-zh">在 PICO 企业版应用商城下载 PunctVR</span>
+        <span class="lang-en">Download PunctVR in PICO Enterprise App Store</span>
+      </h1>
+      <p class="lead">
+        <span class="lang-zh">面向使用 PICO 企业版头显的用户：通过设备上的应用商城搜索并安装 <kbd>PunctVR</kbd>。若入口或按钮名称与下文略有不同，以头显当前系统界面为准。</span>
+        <span class="lang-en">For PICO Enterprise Headset Users: Search and install <kbd>PunctVR</kbd> via the device's App Store. If the entry or button names differ slightly, please refer to your headset's current system interface.</span>
+      </p>
+    </header>
+
+    <!-- Region 开始前 -->
+    <section aria-labelledby="sec-before">
+      <h2 id="sec-before">
+        <span class="lang-zh">开始前_INIT</span>
+        <span class="lang-en">BEFORE YOU START_INIT</span>
+      </h2>
+      <ul>
+        <li>
+          <span class="lang-zh">头显已连接可用 Wi‑Fi。</span>
+          <span class="lang-en">Headset is connected to an available Wi-Fi network.</span>
+        </li>
+        <li>
+          <span class="lang-zh">若单位要求登录企业账号，请先完成登录。</span>
+          <span class="lang-en">Log in to your enterprise account if required by your organization.</span>
+        </li>
+        <li>
+          <span class="lang-zh">预留足够存储空间以完成下载与安装。</span>
+          <span class="lang-en">Ensure sufficient storage space for download and installation.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Region 下载操作步骤 -->
+    <section aria-labelledby="sec-steps">
+      <h2 id="sec-steps">
+        <span class="lang-zh">下载操作步骤_EXEC</span>
+        <span class="lang-en">DOWNLOAD STEPS_EXEC</span>
+      </h2>
+      <ol>
+        <li>
+          <span class="lang-zh">开机并进入主界面（或底部 Dock）。</span>
+          <span class="lang-en">Power on and enter the main interface (or bottom Dock).</span>
+        </li>
+        <li>
+          <span class="lang-zh">打开<strong>应用商城</strong>（部分机型可能显示为「商店」「企业应用」等类似入口）。</span>
+          <span class="lang-en">Open the <strong>App Store</strong> (may appear as "Store", "Enterprise Apps", or similar entries on some models).</span>
+          <br>
+          <img src="Store.png" alt="PICO Business Store" style="max-width: 100%; height: auto; border-radius: 8px; margin-top: 0.5rem; border: 1px solid var(--border-color);">
+        </li>
+        <li>
+          <span class="lang-zh">进入<strong>搜索</strong>，输入 <kbd>PunctVR</kbd>。</span>
+          <span class="lang-en">Enter <strong>Search</strong> and type <kbd>PunctVR</kbd>.</span>
+        </li>
+        <li>
+          <span class="lang-zh">在应用详情页选择<strong>获取 / 安装 / 下载</strong>（以界面实际按钮为准）。</span>
+          <span class="lang-en">Select <strong>Get / Install / Download</strong> on the app details page (refer to the actual interface button).</span>
+        </li>
+        <li>
+          <span class="lang-zh">等待下载与安装结束后，在<strong>已安装应用</strong>或<strong>资料库</strong>中启动 <kbd>PunctVR</kbd>。</span>
+          <span class="lang-en">After download and installation are complete, launch <kbd>PunctVR</kbd> from <strong>Installed Apps</strong> or <strong>Library</strong>.</span>
+          <br>
+          <img src="App.png" alt="PunctVR App" style="max-width: 100%; height: auto; border-radius: 8px; margin-top: 0.5rem; border: 1px solid var(--border-color);">
+        </li>
+      </ol>
+      <p class="note">
+        <span class="lang-zh">⚠️ 系统提示：商店内展示名称可能与「PunctVR」不完全一致，请以搜索结果与详情页为准。</span>
+        <span class="lang-en">⚠️ SYSTEM PROMPT: The displayed name in the store may not exactly match "PunctVR". Please refer to the search results and details page.</span>
+      </p>
+    </section>
+
+    <!-- Region 应用描述 -->
+    <section aria-labelledby="sec-desc">
+      <h2 id="sec-desc">
+        <span class="lang-zh">应用描述_DESC</span>
+        <span class="lang-en">APP DESCRIPTION_DESC</span>
+      </h2>
+      <p style="margin-top:0;">
+        <span class="lang-zh">本应用为肺穿刺手术专项VR实操练习系统，仅用于医学临床技能模拟培训，无任何临床诊疗功能。学员佩戴VR设备，即可进入1:1还原的高仿真肺穿刺手术虚拟环境，按照系统设定的三大标准化阶段分步练习，全程搭配阶段右侧实时操作提示，自主完成从病灶识别到穿刺完成的全流程实操训练，可反复练习规范操作流程，快速掌握肺穿刺核心实操技巧。</span>
+        <span class="lang-en">This application is a specialized VR practical training system for lung biopsy procedures, intended solely for medical clinical skill simulation training and without any clinical diagnostic or treatment functions. By wearing a VR headset, trainees enter a 1:1 highly simulated virtual environment of a lung biopsy procedure. Trainees practice step-by-step according to the three standardized stages set by the system, accompanied by real-time operation prompts on the right side of each stage. Trainees independently complete the full-process practical training from lesion identification to puncture completion, allowing for repeated practice of standard operating procedures to quickly master core practical skills in lung biopsy.</span>
+      </p>
+    </section>
+
+    <!-- Region 核心功能及操作方法 -->
+    <section aria-labelledby="sec-features">
+      <h2 id="sec-features">
+        <span class="lang-zh">核心功能及操作方法_FEATURES</span>
+        <span class="lang-en">CORE FEATURES & OPERATIONS_FEATURES</span>
+      </h2>
+      <p>
+        <span class="lang-zh">系统核心围绕三阶段阶梯式实操练习搭建功能框架，搭配基础VR交互与配套操作辅助，全程无额外冗余功能，操作逻辑贴合临床实操流程，每个练习阶段右侧均配有专属文字提示，引导学员规范完成每一步操作。</span>
+        <span class="lang-en">The core of the system is built around a three-stage step-by-step practical training framework, paired with basic VR interaction and auxiliary operational tools. There are no redundant functions throughout the process. The operational logic closely follows clinical practical workflows, and each training stage is equipped with exclusive text prompts on the right side to guide trainees in completing each step accurately.</span>
+      </p>
+
+      <h3 style="color:var(--accent); font-size:1rem; margin-top:1.5rem;">
+        <span class="lang-zh">1. 核心实操三阶段（含精准操作步骤）</span>
+        <span class="lang-en">1. Three Core Practical Stages (with Precise Steps)</span>
+      </h3>
+      <ul>
+        <li>
+          <strong><span class="lang-zh">阶段一：识别目标</span><span class="lang-en">Stage 1: Target Identification</span></strong><br>
+          <span class="lang-zh">主面板右侧配有专属操作提示，学员可拖动病人身上的阅片面板，进行阅片翻页操作，在影像中精准查找并定位肿瘤位置，完成病灶目标识别，为后续穿刺操作打好基础。</span>
+          <span class="lang-en">Exclusive operation prompts are provided on the right side of the main panel. Trainees can drag the film viewing panel on the patient to turn pages, accurately search and locate the tumor in the images, complete lesion target identification, and lay a solid foundation for subsequent puncture operations.</span>
+        </li>
+        <li>
+          <strong><span class="lang-zh">阶段二：进针路径</span><span class="lang-en">Stage 2: Needle Path</span></strong><br>
+          <span class="lang-zh">阶段右侧同步显示操作指引，学员需点击手术床下方的床前面板，选择面板上的进针规划功能，并在MPR中画出一条精准合规的进针路径，确定穿刺的基础路线。双击扳机确定进针点。</span>
+          <span class="lang-en">Operation guides are displayed synchronously on the right side of the stage. Trainees need to click on the bedside panel below the operating table, select the needle insertion planning function on the panel, and draw an accurate and compliant needle insertion path in the MPR to determine the basic puncture route. Double-click the trigger to confirm the insertion point.</span>
+        </li>
+        <li>
+          <strong><span class="lang-zh">阶段三：进针微调</span><span class="lang-en">Stage 3: Needle Fine-tuning</span></strong><br>
+          <span class="lang-zh">阶段右侧配有分步操作提示，学员先手持虚拟穿刺针，将其插入预设进针位置；随后点击CT设备旁的扫描按钮完成一次术中扫描，通过画面中的MPR面板，实时确认当前进针角度与深度是否达标；若未达标则反复调整穿刺针位置，重复扫描核对步骤，直至进针位置精准、完成全程穿刺操作。</span>
+          <span class="lang-en">The stage features step-by-step operation prompts on the right. Trainees first hold the virtual puncture needle and insert it into the preset insertion position; then, they click the scan button next to the CT equipment to complete an intraoperative scan. Through the MPR panel in the view, they confirm in real-time whether the current insertion angle and depth meet the standards. If not, they repeatedly adjust the needle position and repeat the scan checking steps until the insertion position is accurate and the full puncture operation is completed.</span>
+        </li>
+      </ul>
+
+      <h3 style="color:var(--accent); font-size:1rem; margin-top:1.5rem;">
+        <span class="lang-zh">2. 操作提示</span>
+        <span class="lang-en">2. Operation Tips</span>
+      </h3>
+      <ul>
+        <li>
+          <strong><span class="lang-zh">基础交互：</span><span class="lang-en">Basic Interaction:</span></strong>
+          <span class="lang-zh">使用手柄射线指向目标，按下扳机键进行确认或点击。</span>
+          <span class="lang-en">Use the controller ray to point at targets, and press the trigger to confirm or click.</span>
+        </li>
+        <li>
+          <strong><span class="lang-zh">阅片操作：</span><span class="lang-en">Image Viewing:</span></strong>
+          <span class="lang-zh">操作病人身上的面板，可进行 MPR 影像翻页等交互。</span>
+          <span class="lang-en">Interact with the panel on the patient to turn MPR image pages.</span>
+        </li>
+        <li>
+          <strong><span class="lang-zh">更多菜单：</span><span class="lang-en">More Menu:</span></strong>
+          <span class="lang-zh">按下左手柄 X 键可打开或关闭更多辅助菜单，获取额外帮助与工具。</span>
+          <span class="lang-en">Press the X button on the left controller to toggle the auxiliary menu for more help and tools.</span>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <script>
+    function toggleLang() {
+      const html = document.documentElement;
+      const btn = document.getElementById('langBtn');
+      if (html.getAttribute('data-lang') === 'zh') {
+        html.setAttribute('data-lang', 'en');
+        btn.textContent = '中';
+      } else {
+        html.setAttribute('data-lang', 'zh');
+        btn.textContent = 'EN';
+      }
+    }
+  </script>
+</body>
+</html>
